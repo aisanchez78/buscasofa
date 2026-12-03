@@ -93,7 +93,7 @@ describe('Búsqueda de gasolineras por distancia', () => {
     cy.contains('td', 'Gasolinera lejana').should('not.exist');
   });
 
-  it('permite medir la distancia desde la ciudad seleccionada sin usar la ubicación del dispositivo', () => {
+  it('incluye municipios cercanos al medir desde la ciudad sin usar la ubicación del dispositivo', () => {
     const nearbyStations = [1, 2, 3].map(index => ({
       IDEESS: `nearby-${index}`,
       'Rótulo': `Gasolinera cercana ${index}`,
@@ -105,6 +105,13 @@ describe('Búsqueda de gasolineras por distancia', () => {
       'Precio Gasoleo A': '1,339',
       'Precio Gasolina 95 E5': '1,399',
     }));
+    const nearbyNeighborStation = {
+      ...nearbyStations[0],
+      IDEESS: 'neighbor',
+      'Rótulo': 'Gasolinera cercana de otro municipio',
+      Municipio: 'Municipio vecino',
+      'Longitud (WGS84)': '-6,040000',
+    };
     const distantStation = {
       ...nearbyStations[0],
       IDEESS: 'distant',
@@ -113,7 +120,7 @@ describe('Búsqueda de gasolineras por distancia', () => {
     };
 
     cy.intercept('GET', '**/EstacionesTerrestres/**', {
-      body: { ListaEESSPrecio: [...nearbyStations, distantStation] },
+      body: { ListaEESSPrecio: [...nearbyStations, nearbyNeighborStation, distantStation] },
     }).as('getFuelPrices');
     cy.visit('/lista', {
       onBeforeLoad(win) {
@@ -127,7 +134,8 @@ describe('Búsqueda de gasolineras por distancia', () => {
     cy.get('[aria-label="Centro de la distancia"]').select('city');
     cy.get('[aria-label="Distancia en kilómetros"]').select('5');
 
-    cy.get('tbody tr').should('have.length', 3);
+    cy.get('tbody tr').should('have.length', 4);
+    cy.contains('td', 'Gasolinera cercana de otro municipio').should('exist');
     cy.contains('td', 'Gasolinera lejana').should('not.exist');
     cy.get('@getCurrentPosition').should('not.have.been.called');
   });
