@@ -85,6 +85,7 @@ describe('Búsqueda de gasolineras por distancia', () => {
 
     cy.get('.fuel-filters select').eq(0).select('ALBACETE');
     cy.get('.fuel-filters select').eq(1).select('Abengibre');
+    cy.get('[aria-label="Centro de la distancia"]').should('have.value', 'city').select('location');
     cy.get('.fuel-filters select').eq(2).select('Precio Gasoleo A');
     cy.get('[aria-label="Distancia en kilómetros"]').select('5');
 
@@ -131,7 +132,7 @@ describe('Búsqueda de gasolineras por distancia', () => {
 
     cy.get('.fuel-filters select').eq(0).select('SEVILLA');
     cy.get('.fuel-filters select').eq(1).select('Santiponce');
-    cy.get('[aria-label="Centro de la distancia"]').select('city');
+    cy.get('[aria-label="Centro de la distancia"]').should('have.value', 'city');
     cy.get('[aria-label="Distancia en kilómetros"]').select('5');
 
     cy.get('tbody tr').should('have.length', 4);

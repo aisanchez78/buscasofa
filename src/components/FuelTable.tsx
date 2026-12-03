@@ -148,6 +148,7 @@ const FuelTable = ({ stations }) => {
   const handleProvinceChange = (province: string) => {
     setSelectedProvince(province);
     setSelectedCity('');
+    setDistanceOrigin('location');
     if (distanceOrigin === 'city') {
       setSelectedRadius('');
       setLocationError('');
@@ -156,6 +157,7 @@ const FuelTable = ({ stations }) => {
 
   const handleCityChange = (city: string) => {
     setSelectedCity(city);
+    setDistanceOrigin(city ? 'city' : 'location');
     if (!city && distanceOrigin === 'city') {
       setSelectedRadius('');
       setLocationError('');
