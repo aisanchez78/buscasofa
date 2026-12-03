@@ -148,6 +148,7 @@ const FuelTable = ({ stations }) => {
   const handleProvinceChange = (province: string) => {
     setSelectedProvince(province);
     setSelectedCity('');
+    setDistanceOrigin('location');
     if (distanceOrigin === 'city') {
       setSelectedRadius('');
       setLocationError('');
@@ -156,6 +157,7 @@ const FuelTable = ({ stations }) => {
 
   const handleCityChange = (city: string) => {
     setSelectedCity(city);
+    setDistanceOrigin(city ? 'city' : 'location');
     if (!city && distanceOrigin === 'city') {
       setSelectedRadius('');
       setLocationError('');
@@ -166,7 +168,9 @@ const FuelTable = ({ stations }) => {
   const filteredStations = useMemo(() => {
     return stations.filter(station => {
       const matchProvince = !selectedProvince || station.Provincia === selectedProvince;
-      const matchCity = !selectedCity || station.Municipio === selectedCity;
+      const matchCity = distanceOrigin === 'city' && selectedRadius !== ''
+        ? true
+        : !selectedCity || station.Municipio === selectedCity;
       const matchFuel =
         !selectedFuel ||
         (station[selectedFuel] && station[selectedFuel].replace(',', '.') !== '' && station[selectedFuel] !== '-');
