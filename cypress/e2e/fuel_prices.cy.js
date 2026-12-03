@@ -1,9 +1,10 @@
 describe('Visualización de precios de combustibles en gasolineras españolas', () => {
-  beforeEach(() => {
-    cy.visit('/lista');
-  });
-
   it('El usuario ve el componente de precios de combustibles', () => {
+    cy.intercept('GET', '**/EstacionesTerrestres/**', {
+      body: { ListaEESSPrecio: [] },
+    }).as('getFuelPrices');
+    cy.visit('/lista');
+    cy.wait('@getFuelPrices');
     cy.contains('Precios de combustibles').should('exist');
   });
 
