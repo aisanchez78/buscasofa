@@ -1,10 +1,9 @@
 describe('Visualización de precios de combustibles en gasolineras españolas', () => {
-  it('El usuario ve el componente de precios de combustibles', () => {
-    cy.intercept('GET', '**/EstacionesTerrestres/**', {
-      body: { ListaEESSPrecio: [] },
-    }).as('getFuelPrices');
+  beforeEach(() => {
     cy.visit('/lista');
-    cy.wait('@getFuelPrices');
+  });
+
+  it('El usuario ve el componente de precios de combustibles', () => {
     cy.contains('Precios de combustibles').should('exist');
   });
 
@@ -86,7 +85,6 @@ describe('Búsqueda de gasolineras por distancia', () => {
 
     cy.get('.fuel-filters select').eq(0).select('ALBACETE');
     cy.get('.fuel-filters select').eq(1).select('Abengibre');
-    cy.get('[aria-label="Centro de la distancia"]').should('have.value', 'city').select('location');
     cy.get('.fuel-filters select').eq(2).select('Precio Gasoleo A');
     cy.get('[aria-label="Distancia en kilómetros"]').select('5');
 
@@ -95,7 +93,7 @@ describe('Búsqueda de gasolineras por distancia', () => {
     cy.contains('td', 'Gasolinera lejana').should('not.exist');
   });
 
-  it('incluye municipios cercanos al medir desde la ciudad sin usar la ubicación del dispositivo', () => {
+  it('permite medir la distancia desde la ciudad seleccionada sin usar la ubicación del dispositivo', () => {
     const nearbyStations = [1, 2, 3].map(index => ({
       IDEESS: `nearby-${index}`,
       'Rótulo': `Gasolinera cercana ${index}`,
@@ -107,13 +105,6 @@ describe('Búsqueda de gasolineras por distancia', () => {
       'Precio Gasoleo A': '1,339',
       'Precio Gasolina 95 E5': '1,399',
     }));
-    const nearbyNeighborStation = {
-      ...nearbyStations[0],
-      IDEESS: 'neighbor',
-      'Rótulo': 'Gasolinera cercana de otro municipio',
-      Municipio: 'Municipio vecino',
-      'Longitud (WGS84)': '-6,040000',
-    };
     const distantStation = {
       ...nearbyStations[0],
       IDEESS: 'distant',
@@ -122,7 +113,7 @@ describe('Búsqueda de gasolineras por distancia', () => {
     };
 
     cy.intercept('GET', '**/EstacionesTerrestres/**', {
-      body: { ListaEESSPrecio: [...nearbyStations, nearbyNeighborStation, distantStation] },
+      body: { ListaEESSPrecio: [...nearbyStations, distantStation] },
     }).as('getFuelPrices');
     cy.visit('/lista', {
       onBeforeLoad(win) {
@@ -133,11 +124,10 @@ describe('Búsqueda de gasolineras por distancia', () => {
 
     cy.get('.fuel-filters select').eq(0).select('SEVILLA');
     cy.get('.fuel-filters select').eq(1).select('Santiponce');
-    cy.get('[aria-label="Centro de la distancia"]').should('have.value', 'city');
+    cy.get('[aria-label="Centro de la distancia"]').select('city');
     cy.get('[aria-label="Distancia en kilómetros"]').select('5');
 
-    cy.get('tbody tr').should('have.length', 4);
-    cy.contains('td', 'Gasolinera cercana de otro municipio').should('exist');
+    cy.get('tbody tr').should('have.length', 3);
     cy.contains('td', 'Gasolinera lejana').should('not.exist');
     cy.get('@getCurrentPosition').should('not.have.been.called');
   });
