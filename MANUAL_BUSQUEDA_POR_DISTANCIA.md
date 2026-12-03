@@ -7,7 +7,7 @@ En la página **Buscador** puedes limitar la lista de gasolineras a un radio de 
 - **Tu ubicación:** la posición proporcionada por el navegador.
 - **La ciudad seleccionada:** un punto aproximado calculado con las coordenadas de las gasolineras de esa ciudad.
 
-La provincia, la ciudad, el tipo de combustible, el centro y el radio se combinan. Una gasolinera aparece solo si cumple todos los filtros activos.
+La provincia y el tipo de combustible se combinan con el radio. La ciudad normalmente filtra por municipio; la excepción es cuando eliges **Desde la ciudad seleccionada** y activas un radio: entonces la ciudad sirve como centro y pueden aparecer estaciones de municipios cercanos.
 
 ## Abrir la página
 
@@ -52,7 +52,7 @@ Si, en cambio, seleccionas **Desde mi ubicación**, Santiponce sigue actuando co
 
 ### Desde mi ubicación
 
-Al seleccionar una distancia, el navegador solicita permiso para compartir la ubicación. Si se concede, la aplicación mide el radio desde la posición recibida. La solicitud se realiza al activar este filtro, no al abrir la página.
+Al seleccionar una distancia, la aplicación intenta obtener tu ubicación; el navegador puede pedirte permiso para compartirla. Si está disponible, la aplicación mide el radio desde la posición recibida. La solicitud se realiza al activar este filtro, no al abrir la página.
 
 La geolocalización necesita permiso del navegador y un contexto seguro, como `localhost` durante el desarrollo o HTTPS en la aplicación publicada. Si no se puede obtener la ubicación, aparece un aviso y el radio no se aplica. Puedes cambiar el centro a **Desde la ciudad seleccionada** para buscar sin la ubicación del dispositivo.
 
