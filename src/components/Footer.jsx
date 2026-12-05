@@ -6,7 +6,7 @@ const Footer = () => (
     <ul>
       <li>Sergio Ramos Alende</li>
       <li>Ana Isabel Sanchez Baeza</li>
-      <li>Oscar Alejandro Coronilla Manzano</li>
+      <li>Oscar Alejandro Cordovilla Manzano</li>
     </ul>
   </footer>
 );

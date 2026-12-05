@@ -6,4 +6,4 @@ Característica: Integrantes del grupo en el pie de página
     Entonces el pie de página muestra a los siguientes integrantes:
       | Sergio Ramos Alende               |
       | Ana Isabel Sanchez Baeza          |
-      | Oscar Alejandro Coronilla Manzano |
+      | Oscar Alejandro Cordovilla Manzano |
