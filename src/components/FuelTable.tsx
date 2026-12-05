@@ -188,15 +188,22 @@ const FuelTable = ({ stations }) => {
     });
   }, [stations, selectedProvince, selectedCity, selectedFuel, selectedRadius, distanceOrigin, cityCenter, userLocation]);
 
-  // Ordenación
+  // Ordenación (siempre se ordena por sortField, haya o no combustible seleccionado).
+  // Las gasolineras sin precio en ese combustible van al final.
   const sortedStations = useMemo(() => {
-    if (!selectedFuel) return filteredStations;
+    const toNum = (v?: string) => {
+      const n = parseFloat((v || '').replace(',', '.'));
+      return isNaN(n) ? null : n;
+    };
     return [...filteredStations].sort((a, b) => {
-      const aVal = parseFloat((a[sortField] || '0').replace(',', '.')) || 0;
-      const bVal = parseFloat((b[sortField] || '0').replace(',', '.')) || 0;
+      const aVal = toNum(a[sortField]);
+      const bVal = toNum(b[sortField]);
+      if (aVal === null && bVal === null) return 0;
+      if (aVal === null) return 1;
+      if (bVal === null) return -1;
       return sortOrder === 'asc' ? aVal - bVal : bVal - aVal;
     });
-  }, [filteredStations, sortField, sortOrder, selectedFuel]);
+  }, [filteredStations, sortField, sortOrder]);
 
   // Paginación
   const totalPages = Math.ceil(sortedStations.length / PAGE_SIZE);
